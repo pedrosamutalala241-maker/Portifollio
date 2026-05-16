@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Samutalala | Portfólio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #1f2020;
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CONTAINER */
+.container {
+    background: #414142;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+.container img {
+    width: 100px;
+    height: 120px;
+    border-radius: 70%;
+    border: 3px solid #60a5fa;
+    object-fit: cover;
+}
+
+.container h1 {
+    margin: 10px 0 5px;
+}
+
+.container p {
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+/* BOTÕES */
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    background: #2a2a2b;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3b82f6;
+    transform: scale(1.03);
+
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background:#1f2020;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #f81212;
+}
+
+/* TEXTO */
+.modal-content p {
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* LISTAS */
+ul {
+    text-align: left;
+    margin-top: 15px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* GALERIA */
+.gallery {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(96,165,250,0.7);
+}
+
+/* LIGHTBOX */
+#lightboxImg {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+    <img src="img/minha-foto.png">
+    <h1>Pedro Samutalala</h1>
+    <p>Multimédia | Criador Digital </p>
+
+    <button onclick="openModal('sobre')">Sobre Mim</button>
+    <button onclick="openModal('habilidades')">Habilidades</button>
+    <button onclick="openModal('projetos')">Projetos</button>
+    <button onclick="openModal('certificados')">Certificados</button>
+</div>
+
+<!-- SOBRE -->
+<div class="modal" id="sobre">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('sobre')">×</span>
+        <h2>Sobre Mim</h2>
+        <p>
+            Sou estudante angolano apaixonado por multimédia e tecnologia.
+            Tenho base em desenvolvimento web (HTML e CSS) e estou em constante evolução,
+            buscando criar experiências digitais modernas e funcionais.
+            Meu objetivo é estudar multimédia e contribuir com soluções criativas no futuro.
+        </p>
+    </div>
+</div>
+
+<!-- HABILIDADES -->
+<div class="modal" id="habilidades">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('habilidades')">×</span>
+        <h2>Habilidades</h2>
+
+        <ul>
+            <li>HTML5 & CSS3</li>
+            <li>Noções de JavaScript</li>
+            <li>Design básico</li>
+            <li>Criação de layouts responsivos</li>
+            <li>Edição básica de imagem</li>
+        </ul>
+    </div>
+</div>
+
+<!-- PROJETOS -->
+<div class="modal" id="projetos">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('projetos')">×</span>
+        <h2>Projetos</h2>
+
+        <p>Alguns dos meus trabalhos desenvolvidos durante o meu aprendizado:</p>
+
+        <div class="gallery">
+            <img src="img/proj1.png" onclick="openImage(this)">
+            <img src="img/proj2.png" onclick="openImage(this)">
+            <img src="img/proj3.png" onclick="openImage(this)">
+        </div>
+    </div>
+</div>
+
+
+<!-- CERTIFICADOS -->
+<div class="modal" id="certificados">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('certificados')">×</span>
+        <h2>Certificados</h2>
+
+        <div class="gallery">
+            <img src="img/Certiicado-de-merito.png" onclick="openImage(this)">
+            <img src="img/cert2.png" onclick="openImage(this)">
+            <img src="img/cert3.png" onclick="openImage(this)">
+        </div>
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="modal" id="lightbox">
+    <span class="close" onclick="closeLightbox()">×</span>
+    <img id="lightboxImg">
+</div>
+
+<script>
+function openModal(id){
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id){
+    document.getElementById(id).style.display = "none";
+}
+
+function openImage(img){
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightboxImg").src = img.src;
+}
+
+function closeLightbox(){
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
